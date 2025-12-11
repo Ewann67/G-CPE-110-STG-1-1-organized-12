@@ -38,5 +38,9 @@ void type_print(linked_list_t *list);
 int set_type(linked_list_t *list, char *str);
 int type(linked_list_t *list, char *str);
 void delete_in_list(linked_list_t *begin, int target);
+void sort_by_name(organize_t *org);
+void sort_by_id(organize_t *org);
+void sort_by_type(organize_t *org);
+char *return_type_str(type_t type);
 
 #endif

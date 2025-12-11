@@ -5,6 +5,7 @@
 ** String length and comparison functions
 */
 
+#include <stdio.h>
 #include <unistd.h>
 #include "my.h"
 

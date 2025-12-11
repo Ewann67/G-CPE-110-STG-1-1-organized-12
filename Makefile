@@ -12,12 +12,18 @@ SRC	=	src/main.c	\
 		src/type.c	\
 		src/print.c	\
 		src/commands.c	\
+		src/sort_name.c	\
+		src/sort_id.c	\
+		src/sort_type.c	\
 
 OBJ	=	main.o	\
 		linked_fct.o	\
 		type.o	\
 		print.o	\
 		commands.o	\
+		sort_name.o	\
+		sort_id.o	\
+		sort_type.o	\
 
 NAME	=	organized
 

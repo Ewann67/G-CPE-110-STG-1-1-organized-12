@@ -8,6 +8,7 @@
 #include "../include/my.h"
 #include "../include/organize.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 int add(void *data, char **args)
 {
@@ -55,7 +56,19 @@ int del(void *data, char **args)
 
 int sort(void *data, char **args)
 {
-    return 0;
+    if (my_strcmp(args[0], "NAME")){
+        sort_by_name((organize_t *)data);
+        return 0;
+    }
+    if (my_strcmp(args[0], "ID")){
+        sort_by_id((organize_t *)data);
+        return 0;
+    }
+    if (my_strcmp(args[0], "TYPE")){
+        sort_by_type((organize_t *)data);
+        return 0;
+    }
+    return 84;
 }
 
 int disp(void *data, char **args)
