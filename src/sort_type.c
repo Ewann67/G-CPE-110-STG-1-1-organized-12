@@ -8,6 +8,7 @@
 #include "../include/my.h"
 #include "../include/organize.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 static int max_lencmpt(char *s1, char *s2)
 {
@@ -55,7 +56,7 @@ char *return_type_str(type_t type)
 }
 
 static void swap_type_nodes(linked_list_t *swp, linked_list_t *prev,
-    linked_list_t *cur)
+    linked_list_t *cur, int *swap)
 {
     int len = max_lencmpt(return_type_str(prev->type),
         return_type_str(cur->type));
@@ -63,6 +64,7 @@ static void swap_type_nodes(linked_list_t *swp, linked_list_t *prev,
     if (my_strncmp2(return_type_str(prev->type),
             return_type_str(cur->type), len) > 0){
         swap_nodes(swp, prev, cur);
+        *swap = 1;
     }
 }
 
@@ -93,8 +95,7 @@ static void sort_loop_type(linked_list_t *cur,
             *swap = 2;
             continue;
         }
-        swap_type_nodes(swp, prev, cur);
-        *swap = 1;
+        swap_type_nodes(swp, prev, cur, swap);
     }
 }
 

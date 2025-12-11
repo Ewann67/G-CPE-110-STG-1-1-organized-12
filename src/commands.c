@@ -10,6 +10,16 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+static void add_node_to_list(organize_t *org,
+    linked_list_t *new_node, char *name)
+{
+    new_node->name = my_strdup(name);
+    new_node->id = org->actual_id;
+    new_node->next = org->begin;
+    org->begin = new_node;
+    org->actual_id++;
+}
+
 int add(void *data, char **args)
 {
     organize_t *org = (organize_t *)data;
@@ -22,13 +32,11 @@ int add(void *data, char **args)
         if (type(new_node, args[i]))
             return 84;
         i++;
+        if (!args[i])
+            return 84;
         type_print(new_node);
         print_add_message(org->actual_id, args[i]);
-        new_node->name = my_strdup(args[i]);
-        new_node->id = org->actual_id;
-        new_node->next = org->begin;
-        org->begin = new_node;
-        org->actual_id++;
+        add_node_to_list(org, new_node, args[i]);
     }
     return 0;
 }
@@ -39,6 +47,8 @@ int del(void *data, char **args)
     linked_list_t *begin = NULL;
     linked_list_t *tmp = NULL;
 
+    if (tab_len(args) == 0)
+        return 84;
     for (int i = 0; args[i] != NULL; i++){
         begin = org->begin;
         tmp = org->begin;
@@ -54,21 +64,37 @@ int del(void *data, char **args)
     return 0;
 }
 
-int sort(void *data, char **args)
+static int select_sort(organize_t *org, char *type)
 {
-    if (my_strcmp(args[0], "NAME")){
-        sort_by_name((organize_t *)data);
+    if (my_strcmp(type, "NAME")){
+        sort_by_name(org);
         return 0;
     }
-    if (my_strcmp(args[0], "ID")){
-        sort_by_id((organize_t *)data);
+    if (my_strcmp(type, "ID")){
+        sort_by_id(org);
         return 0;
     }
-    if (my_strcmp(args[0], "TYPE")){
-        sort_by_type((organize_t *)data);
+    if (my_strcmp(type, "TYPE")){
+        sort_by_type(org);
         return 0;
     }
     return 84;
+}
+
+int sort(void *data, char **args)
+{
+    organize_t *org = (organize_t *)data;
+    int state;
+
+    state = select_sort(org, args[0]);
+    if (state == 84)
+        return 84;
+    if (tab_len(args) == 2)
+        if (my_strcmp(args[1], "-r")){
+            my_rev_list(&org->begin);
+            return 0;
+        }
+    return 0;
 }
 
 int disp(void *data, char **args)
@@ -76,6 +102,8 @@ int disp(void *data, char **args)
     organize_t *org = (organize_t *)data;
     linked_list_t *begin = org->begin;
 
+    if (tab_len(args) != 0)
+        return 84;
     while (begin){
         type_print(begin);
         my_putstr(" n°");

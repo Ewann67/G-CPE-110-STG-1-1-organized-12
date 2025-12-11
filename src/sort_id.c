@@ -41,12 +41,12 @@ static void sort_loop_id(linked_list_t *cur,
         swp = prev;
         prev = cur;
         cur = cur->next;
-        if (prev->id < cur->id && i == 0){
+        if (prev->id > cur->id && i == 0){
             swap_first_nodes(&org->begin, prev, cur);
             *swap = 2;
             continue;
         }
-        if (prev->id < cur->id && i != 0){
+        if (prev->id > cur->id && i != 0){
             swap_nodes(swp, prev, cur);
             *swap = 1;
         }
