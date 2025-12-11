@@ -25,6 +25,8 @@ int add(void *data, char **args)
     organize_t *org = (organize_t *)data;
     linked_list_t *new_node = NULL;
 
+    if (tab_len(args) == 0)
+        return 84;
     for (int i = 0; args[i] != NULL; i++){
         new_node = malloc(sizeof(linked_list_t));
         if (!new_node)
@@ -41,17 +43,16 @@ int add(void *data, char **args)
     return 0;
 }
 
-int del(void *data, char **args)
+static int delete_nodes(organize_t *org, char **args)
 {
-    organize_t *org = (organize_t *)data;
     linked_list_t *begin = NULL;
     linked_list_t *tmp = NULL;
 
-    if (tab_len(args) == 0)
-        return 84;
     for (int i = 0; args[i] != NULL; i++){
         begin = org->begin;
         tmp = org->begin;
+        if (string_to_int(args[i]) > org->actual_id - 1)
+            return 84;
         if (tmp->id == string_to_int(args[i])){
             type_print(tmp);
             print_del_message(tmp->id, tmp->name);
@@ -61,7 +62,17 @@ int del(void *data, char **args)
         }
         delete_in_list(begin, string_to_int(args[i]));
     }
+    org->actual_id--;
     return 0;
+}
+
+int del(void *data, char **args)
+{
+    organize_t *org = (organize_t *)data;
+
+    if (tab_len(args) == 0)
+        return 84;
+    return delete_nodes(org, args);
 }
 
 static int select_sort(organize_t *org, char *type)
@@ -86,6 +97,8 @@ int sort(void *data, char **args)
     organize_t *org = (organize_t *)data;
     int state;
 
+    if (tab_len(args) == 0)
+        return 84;
     state = select_sort(org, args[0]);
     if (state == 84)
         return 84;
