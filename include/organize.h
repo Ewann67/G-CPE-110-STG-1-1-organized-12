@@ -15,7 +15,6 @@ typedef enum type {
     PROCESSORS,
     SENSORS
 } type_t;
-
 typedef struct organize_s {
     int actual_id;
     struct linked_list_s *begin;
@@ -43,5 +42,6 @@ void sort_by_id(organize_t *org);
 void sort_by_type(organize_t *org);
 void my_rev_list(linked_list_t **begin);
 char *return_type_str(type_t type);
+int sort_verify(char *str);
 
 #endif

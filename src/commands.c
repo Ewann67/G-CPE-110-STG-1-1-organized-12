@@ -34,8 +34,6 @@ int add(void *data, char **args)
         if (type(new_node, args[i]))
             return 84;
         i++;
-        if (!args[i])
-            return 84;
         type_print(new_node);
         print_add_message(org->actual_id, args[i]);
         add_node_to_list(org, new_node, args[i]);
@@ -62,7 +60,6 @@ static int delete_nodes(organize_t *org, char **args)
         }
         delete_in_list(begin, string_to_int(args[i]));
     }
-    org->actual_id--;
     return 0;
 }
 
