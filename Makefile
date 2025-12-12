@@ -15,6 +15,9 @@ SRC	=	src/main.c	\
 		src/sort_name.c	\
 		src/sort_id.c	\
 		src/sort_type.c	\
+		src/sort_name_rev.c	\
+		src/sort_id_rev.c	\
+		src/sort_type_rev.c	\
 
 OBJ	=	main.o	\
 		linked_fct.o	\
@@ -24,6 +27,9 @@ OBJ	=	main.o	\
 		sort_name.o	\
 		sort_id.o	\
 		sort_type.o	\
+		sort_name_rev.o	\
+		sort_id_rev.o	\
+		sort_type_rev.o	\
 
 NAME	=	organized
 

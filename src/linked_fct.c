@@ -42,7 +42,7 @@ void my_rev_list(linked_list_t **begin)
     *begin = reverse_loop(current, prev, next);
 }
 
-void delete_in_list(linked_list_t *begin, int target)
+int delete_in_list(linked_list_t *begin, int target)
 {
     linked_list_t *tmp = begin;
 
@@ -56,6 +56,8 @@ void delete_in_list(linked_list_t *begin, int target)
             print_del_message(begin->id, begin->name);
             tmp->next = begin->next;
             free(begin);
+            return 0;
         }
     }
+    return 84;
 }

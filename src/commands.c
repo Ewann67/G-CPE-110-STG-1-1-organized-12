@@ -34,6 +34,8 @@ int add(void *data, char **args)
         if (type(new_node, args[i]))
             return 84;
         i++;
+        if (!args[i])
+            return 84;
         type_print(new_node);
         print_add_message(org->actual_id, args[i]);
         add_node_to_list(org, new_node, args[i]);
@@ -41,24 +43,53 @@ int add(void *data, char **args)
     return 0;
 }
 
+static int check_id_exists(linked_list_t *begin, int target)
+{
+    while (begin){
+        if (begin->id == target)
+            return 1;
+        begin = begin->next;
+    }
+    return 0;
+}
+
+static int validate_delete_id(organize_t *org, char *arg)
+{
+    int id = string_to_int(arg);
+
+    if (id > org->actual_id - 1 || id < 0)
+        return 84;
+    if (!check_id_exists(org->begin, id))
+        return 84;
+    return 0;
+}
+
+static int delete_head_node(organize_t *org, int target_id)
+{
+    linked_list_t *tmp = org->begin;
+
+    if (tmp->id == target_id){
+        type_print(tmp);
+        print_del_message(tmp->id, tmp->name);
+        org->begin = tmp->next;
+        free(tmp);
+        return 1;
+    }
+    return 0;
+}
+
 static int delete_nodes(organize_t *org, char **args)
 {
-    linked_list_t *begin = NULL;
-    linked_list_t *tmp = NULL;
+    int target_id = 0;
 
     for (int i = 0; args[i] != NULL; i++){
-        begin = org->begin;
-        tmp = org->begin;
-        if (string_to_int(args[i]) > org->actual_id - 1)
+        if (validate_delete_id(org, args[i]))
             return 84;
-        if (tmp->id == string_to_int(args[i])){
-            type_print(tmp);
-            print_del_message(tmp->id, tmp->name);
-            org->begin = tmp->next;
-            free(tmp);
+        target_id = string_to_int(args[i]);
+        if (delete_head_node(org, target_id))
             continue;
-        }
-        delete_in_list(begin, string_to_int(args[i]));
+        if (delete_in_list(org->begin, target_id))
+            return 84;
     }
     return 0;
 }
@@ -86,18 +117,19 @@ static int select_sort(organize_t *org, char *type)
         sort_by_type(org);
         return 0;
     }
-    return 84;
+    return 1;
 }
 
 int sort(void *data, char **args)
 {
     organize_t *org = (organize_t *)data;
-    int state;
+    int len = 0;
+    int state = 0;
 
     if (tab_len(args) == 0)
         return 84;
     state = select_sort(org, args[0]);
-    if (state == 84)
+    if (state)
         return 84;
     if (tab_len(args) == 2)
         if (my_strcmp(args[1], "-r")){
